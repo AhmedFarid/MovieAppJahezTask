@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		FAB9CF2F2EE8CAA900D6D990 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = FAB9CF2E2EE8CAA900D6D990 /* Nuke */; };
+		FAB9CF312EE8CAB000D6D990 /* Swinject in Frameworks */ = {isa = PBXBuildFile; productRef = FAB9CF302EE8CAB000D6D990 /* Swinject */; };
+		FAB9CF332EE8CABE00D6D990 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = FAB9CF322EE8CABE00D6D990 /* NukeUI */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		FAB9CCCB2EE83A6800D6D990 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +58,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FAB9CF332EE8CABE00D6D990 /* NukeUI in Frameworks */,
+				FAB9CF2F2EE8CAA900D6D990 /* Nuke in Frameworks */,
+				FAB9CF312EE8CAB000D6D990 /* Swinject in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +87,7 @@
 				FAB9CCBA2EE83A6600D6D990 /* MovieApp */,
 				FAB9CCCD2EE83A6800D6D990 /* MovieAppTests */,
 				FAB9CCD72EE83A6800D6D990 /* MovieAppUITests */,
+				FAB9CF2D2EE8CAA900D6D990 /* Frameworks */,
 				FAB9CCB92EE83A6600D6D990 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -90,6 +100,13 @@
 				FAB9CCD42EE83A6800D6D990 /* MovieAppUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		FAB9CF2D2EE8CAA900D6D990 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -112,6 +129,9 @@
 			);
 			name = MovieApp;
 			packageProductDependencies = (
+				FAB9CF2E2EE8CAA900D6D990 /* Nuke */,
+				FAB9CF302EE8CAB000D6D990 /* Swinject */,
+				FAB9CF322EE8CABE00D6D990 /* NukeUI */,
 			);
 			productName = MovieApp;
 			productReference = FAB9CCB82EE83A6600D6D990 /* MovieApp.app */;
@@ -195,6 +215,10 @@
 			);
 			mainGroup = FAB9CCAF2EE83A6600D6D990;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				FAB9CF2B2EE8C85000D6D990 /* XCRemoteSwiftPackageReference "Nuke" */,
+				FAB9CF2C2EE8CA5200D6D990 /* XCRemoteSwiftPackageReference "Swinject" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = FAB9CCB92EE83A6600D6D990 /* Products */;
 			projectDirPath = "";
@@ -570,6 +594,43 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		FAB9CF2B2EE8C85000D6D990 /* XCRemoteSwiftPackageReference "Nuke" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kean/Nuke";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.8.0;
+			};
+		};
+		FAB9CF2C2EE8CA5200D6D990 /* XCRemoteSwiftPackageReference "Swinject" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Swinject/Swinject";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.10.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		FAB9CF2E2EE8CAA900D6D990 /* Nuke */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FAB9CF2B2EE8C85000D6D990 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = Nuke;
+		};
+		FAB9CF302EE8CAB000D6D990 /* Swinject */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FAB9CF2C2EE8CA5200D6D990 /* XCRemoteSwiftPackageReference "Swinject" */;
+			productName = Swinject;
+		};
+		FAB9CF322EE8CABE00D6D990 /* NukeUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FAB9CF2B2EE8C85000D6D990 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = NukeUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = FAB9CCB02EE83A6600D6D990 /* Project object */;
 }

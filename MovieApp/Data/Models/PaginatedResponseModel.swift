@@ -6,3 +6,9 @@
 //
 
 import Foundation
+
+struct PaginatedResponseModel<T: Codable & DomainMapper>: Codable {
+    let page, total_pages, total_results: Int?
+    let results: [T]?
+    let genres: [T]?
+}

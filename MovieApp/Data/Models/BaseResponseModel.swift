@@ -6,3 +6,15 @@
 //
 
 import Foundation
+
+protocol ResponseProtocol {
+    associatedtype DataType
+    var data: DataType { get }
+}
+
+struct BaseResponseModel <T: Codable>: Codable, ResponseProtocol {
+    let code: Int
+    let status: String
+    let data: T
+}
+

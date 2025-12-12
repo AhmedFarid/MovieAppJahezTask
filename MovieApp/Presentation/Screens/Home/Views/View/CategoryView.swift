@@ -8,28 +8,28 @@
 import SwiftUI
 
 struct CategoryView: View {
-    let categories: [String]
-        @Binding var selected: String
+    let categories: [Genre]
+    @Binding var selected: Int
 
-        var body: some View {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 10) {
-                    ForEach(categories, id: \.self) { category in
-                        Text(category)
-                            .font(.subheadline)
-                            .padding(.vertical, 6)
-                            .padding(.horizontal, 12)
-                            .background(
-                                selected == category
-                                ? Color.yellow
-                                : Color.gray.opacity(0.3)
-                            )
-                            .foregroundColor(selected == category ? .black : .white)
-                            .cornerRadius(20)
-                            .onTapGesture { selected = category }
-                    }
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 10) {
+                ForEach(categories, id: \.id) { category in
+                    Text(category.name ?? "")
+                        .font(.subheadline)
+                        .padding(.vertical, 6)
+                        .padding(.horizontal, 12)
+                        .background(
+                            selected == category.id
+                            ? Color.yellow
+                            : Color.gray.opacity(0.3)
+                        )
+                        .foregroundColor(selected == category.id ? .black : .white)
+                        .cornerRadius(20)
+                        .onTapGesture { selected = category.id ?? 0 }
                 }
-                .padding(.horizontal, 5)
             }
+            .padding(.horizontal, 5)
         }
+    }
 }

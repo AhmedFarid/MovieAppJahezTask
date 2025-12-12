@@ -6,3 +6,12 @@
 //
 
 import Foundation
+
+extension Error {
+    var toAppError: AppError {
+        if self is NetworkError {
+            return .networkError("errorWhileFetchingData")
+        }
+        return AppError.unknownError("unknownError")
+    }
+}

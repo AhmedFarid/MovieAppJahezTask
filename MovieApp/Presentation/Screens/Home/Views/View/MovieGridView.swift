@@ -18,9 +18,12 @@ struct MovieGridView: View {
 
     var body: some View {
         LazyVGrid(columns: columns, spacing: 15) {
-            ForEach(movies) { movie in
+            ForEach(movies, id: \.id) { movie in
+
                 MovieView(movie: movie)
-                    .onAppear { onItemAppear(movie) }
+                    .onAppear {
+                        onItemAppear(movie)
+                    }
             }
         }
     }

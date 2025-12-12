@@ -11,25 +11,28 @@ struct MovieView: View {
     let movie: Movie
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            CachedImageView(movie.image)
-                .frame(height: 180)
-                .clipped()
-                .cornerRadius(6)
+        NavigationLink(destination: MovieDetailsView(movieId: movie.id ?? 0)) {
+            VStack(alignment: .leading, spacing: 6) {
+                CachedImageView(movie.image)
+                    .frame(height: 180)
+                    .clipped()
+                    .cornerRadius(6)
 
-            Text(movie.name ?? "")
-                .font(.headline)
-                .foregroundColor(.white)
-                .lineLimit(2)
+                Text(movie.name ?? "")
+                    .font(.headline)
+                    .foregroundColor(.white)
+                    .lineLimit(2)
 
-            Text(movie.year ?? "")
-                .font(.subheadline)
-                .foregroundColor(.gray)
+                Text(movie.year ?? "")
+                    .font(.subheadline)
+                    .foregroundColor(.gray)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(8)
+            .background(Color.black)
+            .cornerRadius(8)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(8)
-        .background(Color.black)
-        .cornerRadius(8)
+        .buttonStyle(PlainButtonStyle())
     }
 }
 
